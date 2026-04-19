@@ -132,61 +132,96 @@ Después de esto se carga automáticamente la escena GameOver mostrando el ganad
 ## Instrucciones para ejecutar el juego
 
 ## 1. Clonar el repositorio
+```
+Ejecuta el siguiente comando en tu terminal para obtener los archivos del proyecto:
 
 ```bash
-git clone https://github.com/tuusuario/dedicatedserver.git
+git clone [https://github.com/tuusuario/dedicatedserver.git](https://github.com/tuusuario/dedicatedserver.git)
 
-##2. Levantar el servidor con Docker
+```
 
-Abrir Docker Desktop y ejecutar:
+## 2. Levantar el Servidor con Docker
 
-```bash
+Abre **Docker Desktop** y ejecuta el siguiente comando en la terminal desde la raíz del proyecto:
+
+Bash
+
+```
 docker compose up --build
 
-Esto inicia el servidor Flask encargado de recibir y enviar posiciones.
+```
 
-##3. Verificar la conexión
+_Esto inicia el servidor Flask encargado de recibir y enviar las posiciones de los jugadores._
 
-La API debe quedar funcionando en:
+## 3. Verificar la Conexión
 
-```bash
+La API debe quedar funcionando en la siguiente dirección:
 
-http://localhost:5005
+> `http://localhost:5005`
 
-(si el puerto configurado es 5005)
+----------
 
-##4. Abrir el proyecto Unity
+## 4. Interfaz y Flujo del Juego
 
-Abrir el repositorio del juego en Unity Hub.
+### Menú de Inicio
 
-Cargar la escena principal de menú.
+Carga la escena principal en Unity Hub para acceder al menú.
 
-##5. Ejecutar el juego
+![Menú](Images/menu.png)
 
-Presionar Play desde Unity.
+### Asignación de Roles
 
-Ambos jugadores podrán jugar al mismo tiempo en pantalla dividida.
+El sistema gestiona la identidad de cada jugador al conectar con el servidor.
 
-Requisitos técnicos
-Unity
-Docker Desktop instalado
-WSL2 habilitado
-Windows 10 / 11
-conexión local funcionando correctamente
-servidor Flask activo antes de ejecutar Unity
-Limitaciones conocidas del sistema
-El juego fue diseñado principalmente para pruebas locales
-actualmente ambos jugadores juegan en el mismo PC mediante pantalla dividida
-depende de que Docker y el servidor estén activos antes de iniciar Unity
-si el servidor se apaga, la sincronización deja de funcionar
-la precisión de colisiones depende de la correcta configuración de colliders y triggers
-puede existir pequeño retraso visual por el sistema de polling HTTP
+![Roles](Images/roless.png)
+
+### Gameplay
+
+Al presionar **Play**, ambos jugadores podrán jugar simultáneamente en pantalla dividida.
+
+![Gameplay](Images/gameplay.png)
 
 
-##Conclusión
+### Pantalla de Game Over
 
-Este proyecto permitió aplicar el uso de un servidor dedicado mediante peticiones HTTP para crear una experiencia multijugador funcional en Unity.
+El sistema detecta automáticamente cuando se cumplen las condiciones de victoria.
 
-Aunque el servidor no fue modificado, se logró implementar sincronización en tiempo real, interacción entre jugadores, polling periódico, cambio de roles, sistema de victoria y flujo completo de juego.
+![Game Over](Images/gameover.png)
 
-El resultado final cumple con los requisitos planteados para demostrar una experiencia multijugador funcional utilizando un servidor central.
+----------
+
+## Requisitos Técnicos
+
+-   **Unity**
+    
+-   **Docker Desktop** instalado
+    
+-   **WSL2** habilitado
+    
+-   **Windows 10 / 11**
+    
+-   Conexión local funcionando correctamente
+    
+-   Servidor Flask activo **antes** de ejecutar Unity
+    
+
+## Limitaciones Conocidas
+
+-   **Pruebas Locales:** Diseñado principalmente para ejecución en un mismo entorno.
+    
+-   **Pantalla Dividida:** Ambos jugadores operan en el mismo PC.
+    
+-   **Sincronización:** Depende totalmente de que Docker esté activo; si el servidor cae, la sesión se interrumpe.
+    
+-   **Física:** La precisión depende de la configuración de _colliders_ y _triggers_.
+    
+-   **Latencia:** Puede existir un pequeño retraso visual debido al sistema de _polling_ HTTP.
+    
+
+----------
+
+## Conclusión
+
+Este proyecto permitió aplicar el uso de un **servidor dedicado mediante peticiones HTTP** para crear una experiencia multijugador funcional en Unity.
+
+A pesar de utilizar un servidor centralizado, se logró implementar con éxito la sincronización en tiempo real, el intercambio de datos, el sistema de roles y el flujo completo de juego, cumpliendo con los objetivos técnicos planteados.
